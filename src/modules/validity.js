@@ -1,0 +1,3 @@
+class Validity {
+  constructor() {}
+}
