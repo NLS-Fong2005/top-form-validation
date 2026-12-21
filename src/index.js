@@ -15,6 +15,14 @@ class Index {
       }
     })
 
+    this.form.addEventListener("focusout", (event) => {
+      event.target.classList.toggle("invalid", !event.target.validity.valid);
+    });
+
+    this.form.addEventListener("invalid", (event) => {
+      event.target.classList.add("invalid");
+    }, true);
+
     this.createFormElement();
     this.loadEmailInput();
     this.loadCountryInput();
