@@ -1,9 +1,19 @@
 import "./assets/styles.css"
+import { validity } from "./modules/validity.js";
 
 class Index {
   constructor() {
+    this.formIsValid = false;
+    this.validators = [];
     this.form = document.createElement("form");
     this.form.setAttribute("novalidate", "")
+    this.form.addEventListener("submit", (event) => {
+      this.validators.forEach((validate) => validate());
+
+      if (!this.form.reportValidity()) {
+        event.preventDefault();
+      }
+    })
 
     this.createFormElement();
     this.loadEmailInput();
@@ -31,6 +41,22 @@ class Index {
     input.name = "email";
     input.placeholder = "abc-123@example.com";
 
+    const validate = () => {
+      if (validity.isEmpty(input.value)) {
+        input.setCustomValidity("Email address is required.");
+      }
+
+      else if (!validity.validEmail(input.value)) {
+        input.setCustomValidity("A valid email is required.");
+      }
+
+      else {
+        input.setCustomValidity("");
+      }
+    };
+    input.addEventListener("blur", validate);
+    this.validators.push(validate);
+
     this.form.appendChild(label);
     this.form.appendChild(input);
   }
@@ -45,6 +71,20 @@ class Index {
     input.id = "country";
     input.name = "country";
     input.autocomplete = "country-name";
+
+    const validate = () => {
+      if (validity.isEmpty(input.value)) {
+        input.setCustomValidity("Country is required.");
+      }
+      else if (validity.containsNumerics(input.value) || validity.containsSpecials(input.value)) {
+        input.setCustomValidity("Country must contain letters only.");
+      }
+      else {
+        input.setCustomValidity("");
+      }
+    };
+    input.addEventListener("blur", validate);
+    this.validators.push(validate);
 
     this.form.appendChild(label);
     this.form.appendChild(input);
@@ -61,6 +101,20 @@ class Index {
     input.name = "postcode";
     input.autocomplete = "postal-code";
 
+    const validate = () => {
+      if (validity.isEmpty(input.value)) {
+        input.setCustomValidity("Postcode is required.");
+      }
+      else if (validity.containsAlphabet(input.value) || validity.containsSpecials(input.value)) {
+        input.setCustomValidity("Country must contain letters only.");
+      }
+      else {
+        input.setCustomValidity("");
+      }
+    };
+    input.addEventListener("blur", validate);
+    this.validators.push(validate);
+
     this.form.appendChild(label);
     this.form.appendChild(input);
   }
@@ -75,6 +129,17 @@ class Index {
     input.id = "password";
     input.name = "password";
 
+    const validate = () => {
+      if (validity.isEmpty(input.value)) {
+        input.setCustomValidity("Password is required.");
+      }
+      else {
+        input.setCustomValidity("");
+      }
+    };
+    input.addEventListener("blur", validate);
+    this.validators.push(validate);
+
     this.form.appendChild(label);
     this.form.appendChild(input);
   }
@@ -88,6 +153,20 @@ class Index {
     input.type = "password";
     input.id = "password-confirm";
     input.name = "password-confirm";
+
+    const validate = () => {
+      if (validity.isEmpty(input.value)) {
+        input.setCustomValidity("Confirm password is required.");
+      }
+      else if (!validity.passwordsMatch(input.value)) {
+        input.setCustomValidity("Passwords do not match");
+      }
+      else {
+        input.setCustomValidity("");
+      }
+    };
+    input.addEventListener("blur", validate);
+    this.validators.push(validate);
 
     this.form.appendChild(label);
     this.form.appendChild(input);

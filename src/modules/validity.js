@@ -1,6 +1,4 @@
 class Validity {
-  constructor() {}
-
   validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.(com|net|org)$/i.test(email);
   }
@@ -19,6 +17,13 @@ class Validity {
 
   isEmpty(input) {
     return input.length === 0;
+  }
+
+  passwordsMatch(input) {
+    const passwordValue = document.getElementById("password").value;
+
+    return input === passwordValue;
+
   }
 }
 
